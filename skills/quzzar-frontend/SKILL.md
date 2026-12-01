@@ -173,6 +173,14 @@ Expect the `ApiResponse` shape from `quzzar-workplace` core guideline 5, and han
 React Hook Form, with the resolver bridging to the Zod schema. **One schema, validated on both
 ends**. The form and the server share it, from the shared schema package.
 
+## Feedback, errors, and loading (never inject inline banners)
+
+**Never inject new inline UI sections, notice boxes, or status bars into a card, modal, or form container to show loading or error/status messages.** Dynamically mounting a banner inside a container expands its height, causes layout shift, and creates an inconsistent, jumpy UI. This anti-pattern is prohibited everywhere.
+
+- **Action loading states:** Never render a loading banner or a loading toast for button actions. Show an **inline spinner inside the triggering button itself** (`pending` / `loading` state) while keeping container dimensions completely unchanged.
+- **Errors and transient status messages:** Use **toasts** (e.g. **Sonner** — `toast.error(...)`, `toast.success(...)`, `toast(...)`). Toasts float cleanly outside the container without resizing cards or modals.
+- **Per-field validation only:** Inline validation text is allowed strictly inside a field's own dedicated error slot when an input value itself is invalid — never as an extra status box bolted onto the bottom or top of a card.
+
 ## UI copy: terse, never verbose
 
 A standing rule, and it holds everywhere:
@@ -212,6 +220,7 @@ Playwright, end-to-end against a running app, per `quzzar-workplace`.
 - Fetched data is parsed through its Zod schema. No casting into shape.
 - Tokens, not raw values.
 - Short copy. Don't narrate; gate.
+- Never inject inline loading/error/status boxes into cards or modals: use button spinners for loading and toasts (Sonner) for errors and transient feedback.
 - Never report a visual change as done without rendering it and looking at it.
 - Repository instructions and actual project configuration override general preferences here.
 - Deleting an unused component means deleting its styles, gallery page, tests, and exports too
