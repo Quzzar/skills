@@ -26,8 +26,8 @@ implementation tasks; return to the user only for decisions that change the appr
    attempted ownership/tenant reassignment. Do not run all access tests as service role and
    mistake a bypass for RLS verification. Resolve authorization failures before endpoints.
 3. **Wire contracts and API/edge endpoints.** Implement the approved request/response schemas
-   and API or edge-function handlers against the database foundation. Preserve the standard
-   success/fail/error response shape. Test valid requests, invalid input, authorization,
+   and handlers against the affected foundations. Preserve the agreed protocol and response
+   format. Test valid requests, invalid input, authorization,
    missing/empty results, and the agreed failure and boundary cases. Exercise overload,
    concurrency, and limits where relevant to this system; do not invent a load requirement.
 4. **Required services and workers.** Implement the microservices, jobs, and processing the
@@ -38,16 +38,17 @@ implementation tasks; return to the user only for decisions that change the appr
    that the real endpoint/service path is complete.
 5. **Typed client functions.** Build the shared client API that the UI will call. Functions
    or a typed command map must require the correct parameters and expose the structured
-   response for each operation. Validate external responses at runtime and handle fail/error
-   distinctly. Reuse the same contracts and browser/Tauri host adapter rather than scattering
-   raw requests through components. Test serialization, response parsing, and failure behavior
-   against the actual boundary. Keep this layer small; no new generic framework is required.
+   outcome for each operation. Validate external responses at runtime. Distinguish business
+   rejections from system faults. Share contracts and use host adapters where needed.
+   Test serialization, response parsing, and failure behavior against the actual boundary.
+   Keep this layer small.
 6. **UI integration.** Wire the approved controls and user actions into those client functions.
    Verify that a click supplies the intended parameters, invokes the intended operation, and
    handles the agreed success/loading/error states. Use rendered and interaction checks for
-   the changed surface. Detailed UI/UX design follows `quzzar-ui-ux-design`: obtain approved screen/state images
-   and flow coverage before UI implementation. Design can precede backend implementation;
-   wire the UI to verified client functions at this stage. Do not expand the approved UI.
+   the changed surface. For new or redesigned UI, follow `quzzar-ui-ux-design`. Obtain
+   detailed approval for each section before implementing it. Design can precede backend
+   implementation. Wire approved UI to verified client functions and check the connected
+   flow before declaring it complete.
 
 Keep checks proportional to each stage's real invariants. Reuse passing evidence until changes
 invalidate it; do not restart broad investigation or add speculative systems after a stage has
@@ -80,8 +81,8 @@ Use the following sequence, adjusted to the agreed data and deployment requireme
    locks, table rewrites, index creation, and large-data operations against the actual database;
    additive SQL alone does not guarantee an interruption-free deployment.
 2. **Build and release the new path.** Complete and verify the layers above, then promote
-   through dev, staging, and main under the project's deployment process and existing
-   authorization. Building migration files does not authorize running them in production.
+   through the project's actual environments with the required authorization. Creating
+   migration files does not authorize running them in production.
    Keep the old structures until the running application no longer needs them. Where rollout
    overlap requires temporary read/write compatibility, specify its scope and removal condition
    explicitly; do not silently introduce dual writes or fallback behavior.

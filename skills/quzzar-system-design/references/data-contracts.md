@@ -1,8 +1,9 @@
 # Schema-backed data design with quzzar-flow
 
-Use this procedure for table infrastructure and structured data pipelines in both new-system
-design and existing-system audits. The graph should let the user inspect how a concrete row
-shape supplies the rest of the app and how each operation produces another structured shape.
+Use these checks for structured data in new designs and audits. The examples and commands
+use quzzar-flow. If the project uses other tooling, apply the same checks with its contract
+types and validation. Record unsupported checks explicitly. Show how each consumer obtains
+the fields it needs and how each transformation produces its output.
 
 ## Establish the row contract
 

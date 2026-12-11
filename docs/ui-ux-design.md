@@ -1,36 +1,51 @@
-# UI/UX design workflow
+# Visual quality and UI delivery
 
-`quzzar-ui-ux-design` is the replacement for the removed `quzzar-design` skill. It applies to
-every new UI. Its three approval boundaries are visual-direction selection, the complete
-screen/state image set and UX flow, and any appearance-changing consolidation after faithful
-implementation. Existing component libraries and new ones follow the same core process.
+## Which skill owns the decision?
 
-The workflow was written from the user's requirements in this chat. Local reference research
-inspected Spellwake's installed Impeccable 0.1.18 new-work, visualize, region-map, extract, and
-component-review guidance, plus Spellwake's button/select implementations and component workshop.
-The useful ideas carried into the independent workflow are visual comparison, region-based
-measurement, separation of artwork from semantic UI, image-guided asset production, and
-reviewable variant/state galleries. No Impeccable launcher, hook, script, or runtime dependency
-was copied or required. The user's workflow governs direction count and approval; Impeccable's
-random direction selection, delegated picks, and unrelated process requirements were not adopted.
+- [quzzar-design](../skills/quzzar-design/SKILL.md) judges a visual idea on its merits.
+  It can respond to a request for critique without opening an implementation workflow.
+- [quzzar-ui-ux-design](../skills/quzzar-ui-ux-design/SKILL.md) manages decisions, images,
+  state coverage, and faithful delivery for new or redesigned UI.
+- [quzzar-frontend](../skills/quzzar-frontend/SKILL.md) owns client implementation and
+  rendered checks. Restoring an approved interaction can go directly to this skill.
 
-Independent agents inventory views, verify each image's interactions, inventory components,
-verify each implemented page, and propose consolidation. The user remains the authority on
-product behavior and visible design changes. Review tooling keeps the approved reference,
-actual faithful render, and actual consolidated render distinct; a generated mockup is never
-implementation evidence. Full references remain available when comparing cropped regions.
+Review visual quality and fidelity separately. A faithful rendering may expose a problem
+with the reference. Show the evidence and seek a decision before changing an approved
+appearance.
 
-Each image receives an interaction check, then a verifier repeatedly inspects the entire
-package to discover omitted views or controls. The author resolves each finding by generating
-missing states or removing unnecessary unapproved controls, then resubmits the updated package.
-The current package must pass coverage review before user flow approval; a stale verdict or
-self-reported fix does not close the loop.
+## Approval scope
 
-Primary-viewport design is intentionally completed first. The final presentation names the
-finished target and every outstanding requested device layout. Each additional target restarts
-the complete skill from Step 1, including three directions, UX discovery, complete images,
-verifier iteration, user approval, faithful implementation, and consolidation review. Settled
-requirements and identity carry forward as context, not automatic approval of new device flows.
-The same review workspace and shared production application cover all target passes. Shared
-component edits require regression checks on previously approved targets. This does not remove
-accessibility or the requirement to verify the platforms the task actually promises.
+Develop one user-recognizable section at a time. For an open visual direction, three
+comparably framed compositions are the default. Reuse approved concepts. Get feedback
+before producing a section's detailed states. Approval of those details permits that
+scope to be implemented when requested. Keep cross-section destinations explicit until
+the integrated walkthrough establishes coverage.
+
+Independent reviewers check actual images and renders. A verdict belongs to a specific
+revision and scope. It cannot substitute for user approval. Shared decisions carry across
+devices. Reopen material layout or interaction changes and verify all promised targets.
+Show a separate rendered comparison when consolidation would change appearance.
+
+## Source research
+
+The original image-led workflow drew on Quzzar's product requirements, inspection of
+existing component galleries, and selected review techniques from Impeccable 0.1.18.
+Section-level checkpoints reflect experience with a project-local workflow.
+
+[Leonxlnx/taste-skill 2.5.1](https://github.com/Leonxlnx/taste-skill/blob/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill/SKILL.md)
+informed the attention to subject-specific composition, real content, and testing
+intermediate widths. Quzzar's guidance is independently written. No upstream code, hooks,
+assets, or instructions are bundled. The full [Taste project](https://github.com/Leonxlnx/taste-skill)
+is a separate option for a marketing site when its approach fits the brief. These skills
+do not install or invoke it.
+
+## Upgrading existing copies
+
+Older installations may still have a `quzzar-design` that requires Impeccable and Mobbin.
+Version 0.9.0 reuses that name for visual judgment. It works alongside `quzzar-ui-ux-design`.
+Check the actual description and references of each discovered copy.
+
+Compare project and global copies with the chosen source revision. Preserve local additions
+and project-specific constraints. Reconcile overlapping instructions before replacing a
+skill folder. Copy its complete references and metadata together, then start a new session
+and verify the resolved paths. Publishing the collection does not update installed copies.

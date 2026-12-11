@@ -17,20 +17,22 @@ and the user's `~/.agents/skills/`, including symlinked folders. See the
 and installation details. Keep the source checkout and installed copies distinct: edits
 to copied installations do not automatically update this repo, or vice versa.
 
-The collection requires no bootstrap skill, Impeccable installation, or Matt Pocock skill
-package. Specialized workflows need their task-specific capabilities: image generation,
-browser review, and independent agents for UI/UX; quzzar-flow for system diagrams; or a
-video renderer for motion work.
+For an upgrade, compare the installed folders with the source first. In particular, older
+copies of `quzzar-design` require Mobbin and Impeccable. The current skill uses the same
+name for an independent visual critique workflow. Reconcile local changes before replacing
+copies. Update related project instructions and check which skill paths the agent actually
+loads in a fresh session. See [UI workflow and upgrades](docs/ui-ux-design.md).
 
 ## The skills
 
 | Skill | What it does |
 | --- | --- |
-| [`quzzar-workplace`](skills/quzzar-workplace/SKILL.md) | The five core guidelines, Rust-first language selection, shared-source Tauri/React applications, the canonical tool stack, the top-level `docs/` knowledge tree, and repo-wide code rules. Read before any work. |
-| [`quzzar-frontend`](skills/quzzar-frontend/SKILL.md) | UI architecture and conventions, for shared browser/Tauri UI, recommended libraries, [Prompt Motion](https://prompt-motion.com) animation references, terse copy, and rendered verification. |
-| [`quzzar-ui-ux-design`](skills/quzzar-ui-ux-design/SKILL.md) | Every new UI: three generated directions, complete image/interaction coverage, faithful component-based implementation, and user-reviewed consolidation. |
-| [`quzzar-backend`](skills/quzzar-backend/SKILL.md) | Rust-first implementation, RLS-protected reads and writes, shared contracts, Postgres invariants, optional orchestration, secrets, and Langfuse for AI calls. |
-| [`quzzar-system-design`](skills/quzzar-system-design/SKILL.md) | Data-oriented system design with quzzar-flow: new-system discovery or honest existing-system audit, visual iteration, exhaustive planning, implementation, and independent verification. |
+| [`quzzar-workplace`](skills/quzzar-workplace/SKILL.md) | Engineering requirements, preferences, tradeoffs, and guidance on when to ask. Start here. |
+| [`quzzar-frontend`](skills/quzzar-frontend/SKILL.md) | Client architecture, interaction, accessible feedback, styling, state, and rendered verification. |
+| [`quzzar-design`](skills/quzzar-design/SKILL.md) | Art direction and visual critique for websites, working applications, components, and immersive interfaces. |
+| [`quzzar-ui-ux-design`](skills/quzzar-ui-ux-design/SKILL.md) | Section concepts, detailed walkthroughs, independent coverage checks, faithful implementation, and visible consolidation decisions. |
+| [`quzzar-backend`](skills/quzzar-backend/SKILL.md) | Contracts, permissions, storage invariants, migrations, workers, secrets, and model observability. |
+| [`quzzar-system-design`](skills/quzzar-system-design/SKILL.md) | Architecture advice, data-flow diagrams, honest audits, design iteration, planning, and independent verification. |
 | [`rust-skills`](skills/rust-skills/SKILL.md) | Bundled Rust rule collection used in Spellwake, with task-specific guidance and a portable compiler/check workflow. |
 | [`illustrated-svg`](skills/illustrated-svg/SKILL.md) | Cohesive generated illustration sets, transparent asset extraction, vector reconstruction, and source/render verification. Includes a tracing helper and distinguishes editable vectors from articulated animation rigs. |
 | [`animation-principles`](skills/animation-principles/SKILL.md) | Timing, easing, weight, anticipation, follow-through, and natural movement across tools. |
@@ -46,27 +48,28 @@ video renderer for motion work.
 The nine motion skills are vendored from [iart.ai](https://github.com/iart-ai/motion-design-skills).
 See [motion skill maintenance](docs/motion-skills.md) for source revision, licensing, and updates.
 
-## How the engineering skills fit together
+## How the skills fit together
 
-Read `quzzar-workplace` before work, then `quzzar-frontend` or `quzzar-backend` for the layer
-being changed. Read both when a change spans layers. For Rust writing, review, or refactoring,
-read the bundled `rust-skills` index and the task-relevant rules. Use `quzzar-system-design`
-for architecture design or audits, including schema-backed table and data-flow contracts.
+Start with `quzzar-workplace` and the actual project's instructions. Protect requirements,
+prefer familiar tools when choices are close, and recommend a better approach when the
+task warrants it. Explain consequential departures. The repository owns its tooling,
+release process, and approval boundaries.
 
-Rust/Cargo is the default for application logic and backends. Use one shared React application
-for Tauri desktop/mobile and the website, with small typed host adapters. Use Bun for
-TypeScript, uv for Python, Supabase for managed data/auth/storage, and Langfuse for every
-application AI call. Temporal is optional when durable orchestration is needed.
+- **Engineering.** Use `quzzar-frontend` or `quzzar-backend` for the layer being changed.
+  Use both for cross-layer work. For Rust work, read `rust-skills` and the relevant rules.
+  [Stack preferences](skills/quzzar-workplace/references/stack.md) cover Rust, React,
+  Tauri, Bun, uv, Supabase, Langfuse, and alternatives.
+- **Visual critique.** Use `quzzar-design` to evaluate the surface or develop an art
+  direction. Feedback alone does not start a build.
+- **New or redesigned UI.** Add `quzzar-ui-ux-design`. Approve the concept and detailed
+  walkthrough for each section, then verify the connected journey. Build only approved
+  scope when requested. Show rendered tradeoffs before visible consolidation. The full
+  workflow uses image generation, browser inspection, and independent reviewers.
+- **Architecture.** Use `quzzar-system-design` for focused recommendations or a full
+  design or audit. Prefer quzzar-flow for inspectable contracts and diagrams.
 
-Repository instructions and actual configuration supply project-specific facts. Use
-`AGENTS.md` for shared guidance and honor other instruction files used by the active host.
-No generated marker block or agent-specific launch configuration is required. Get build,
-test, and dev-server commands from the project itself.
-
-Use `quzzar-ui-ux-design` for every new UI. Approve a direction and the complete screen/state
-image walkthrough before product implementation. Build and verify the faithful component-based
-version, then present visible consolidation as a separate user choice. The final review shows
-approved images, faithful renders, consolidated renders, and both component galleries.
+Each skill carries its own references. Install the related skills you need together.
+The collection works without a bootstrap skill, design plugin, or third-party launcher.
 
 ## Scope
 
@@ -86,7 +89,7 @@ and any changed scripts, then exercise the skill in the target agent before rele
 ## Optional Claude Code plugin
 
 Claude Code remains a supported installation target. Its compatibility packaging lives in
-`.claude-plugin/`; it does not dictate the shared skill instructions. All sixteen skills
+`.claude-plugin/`; it does not dictate the shared skill instructions. All seventeen skills
 can be installed together:
 
 ```bash

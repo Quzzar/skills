@@ -1,20 +1,19 @@
 # New systems
 
-Use the shared `.quzzar-system-design/` workspace and functional, data-oriented approach
-from SKILL.md. Keep the scope, raw user requirements, design iterations, decisions,
-reviews, and implementation plan in that ignored folder.
+Use the review workspace in [the main skill](../SKILL.md). Keep scope, relevant
+requirements, iterations, decisions, and reviews together. Stop at the requested deliverable.
 
 Before authoring the data model or diagram, read [data-contracts.md](data-contracts.md).
 Use schema-backed table rows and actual consumer input/output contracts throughout discovery,
-design iterations, specification, implementation, and review. Run quzzar-flow validation and
-inspect field bindings; decorative table content and labeled connections are not sufficient.
+design iterations, specification, implementation, and review. Run the selected tool's contract
+checks and inspect field bindings. Disclose any unverified connections.
 
 ## Step 1: listen, document scope, and clarify
 
 Let the user explain the idea. Do not jump into implementation, diagram construction,
 or mockup building while they are still describing what they want.
 
-Capture their original messages and answers faithfully in `requirements.md`, separate
+Capture relevant requirements and answers faithfully in `requirements.md`, separate
 from your interpretation in `scope.md`. Preserve corrections and later decisions so a
 reviewer can compare the design with what the user actually said.
 
@@ -22,32 +21,25 @@ Write the project scope: what the system should do, how it should work, its boun
 and limitations, and the intended structure. Think in data structures, clear inputs,
 outputs, and transformations. Identify what is known, assumed, or still unanswered.
 
-Once the user has given a clear summary, say: "Before I build anything, here's what I
-understand." Lay out your understanding, then ask five substantive questions about the
-remaining gaps. Use the question tool when available, splitting the five questions
-across calls if the tool limits how many fit. Let the user answer; do not send later
-batches before answers to the earlier batch can inform them.
+Summarize what you understand. Identify unresolved choices that would change the design,
+such as which client owns a write or how long a record must remain recoverable. Use
+existing answers and project evidence first. Ask only the material questions that remain,
+in manageable batches. Let each answer inform the next question.
 
-Five is the initial clarification round, not a ceiling. Continue asking further questions
-when needed until the user confirms you understand the whole idea and you can lay out
-all its points accurately. If fewer than five genuine gaps remain, use the remaining
-questions to confirm concrete boundaries or consequences; do not invent uncertainty or
-add features to fill a quota.
-
-Update the scope and requirements with the answers. Do not leave this step or start
-building the design until that shared understanding is explicit.
+Record confirmed requirements and any assumptions separately. A complete brief can go
+straight to a proposed structure. Resolve consequential uncertainties before relying on them.
 
 ## Step 2: design the structure
 
-Build the proposed system in `proposed/` using the published quzzar-flow package. Show
+Build the proposed system map in `proposed/` as described in the main skill. Show
 relationships, groups, data structures, inputs, outputs, transformations, and data flowing
 between components. Keep scope requirements traceable to the relevant parts of the map.
 
-For UI/UX, include low-fidelity screens or states inside nodes and label connections
-with the actions or conditions that lead between them. Use image blocks for wireframes
-or screenshots, alongside schema, text, JSON, or table blocks as useful. Read
-[ui-journeys.md](ui-journeys.md) for supported capabilities and a runnable consumer example.
-These are design artifacts, not permission to build the product UI.
+For in-scope UI journeys, show screens or states and label the actions or conditions that
+connect them. Use existing wireframes or screenshots when helpful. See
+[ui-journeys.md](ui-journeys.md) for a runnable quzzar-flow example. These diagrams
+establish flow and data requirements. Visual decisions and implementation approval
+belong to `quzzar-ui-ux-design`.
 
 ## Step 2.5: independent design review
 
@@ -57,17 +49,18 @@ whether the design is good.
 
 Have the reviewer assess whether the structure is appropriate for what the user actually
 requested, whether the inputs and outputs make sense, and whether requirements have
-been omitted, distorted, or invented. Require specific evidence and open questions. Have the reviewer inspect row schemas,
-consumer projections, mappings, and contract-validation results as well as visual structure.
+been omitted, distorted, or invented. Require specific evidence and open questions.
+Have the reviewer inspect row schemas, consumer projections, mappings, and validation
+results as well as visual structure.
 
 Iterate with the reviewer on grounded corrections. Ask the user about unresolved intent
-rather than letting the reviewer decide it. Then present the reviewed quzzar-flow design
+rather than letting the reviewer decide it. Then present the reviewed design
 to the user.
 
 ## Step 3: iterate with the user
 
 Spend the time needed here. Ask whether the structure and flow match what the user means,
-make changes to the quzzar-flow design, and show the updated layout. Explicitly ask about
+make changes to the proposed map, and show the updated layout. Explicitly ask about
 anything potentially missing instead of quietly expanding the system.
 
 Record new answers and decisions in the requirements and scope. Keep assumptions visible
@@ -89,20 +82,20 @@ Specifically inspect applicable cases such as:
   an example, not a default limit to impose on every system.
 - Failed login and failures in the systems needed to complete a user journey.
 
-The reviewer identifies unanswered behavior; it does not authorize answers. Do not
-invent fallbacks, contingencies, retry behavior, substitute data, or extra screens.
-Surface each relevant issue to the user and get their explicit answer about what should
-happen. Map the agreed behavior and document limits, assumptions, and any explicitly
-requested fallback or contingency. Silence and reviewer suggestions are not approval.
+The reviewer flags unanswered behavior. Check known requirements first. Recommend
+solutions for unresolved product choices and ask the user before adding behavior such as
+fallbacks, retries, substitute data, or new screens that would change the agreed scope.
+Map the decisions and record limits. Reviewers cannot grant product approval.
 
 Return to step 3 to resolve findings with the user, revise the design, and run step 3.5
 again. Continue until the review is exhaustive for the agreed scope, material questions
 are resolved, and the user explicitly confirms the reviewed design. Design approval
-predating new review findings does not resolve those findings.
+predating new review findings does not resolve those findings. For a design-only
+request, finish with the reviewed design.
 
 ## Step 4: full specification and exhaustive implementation checklist
 
-After the user explicitly confirms the reviewed design, write `system.md` describing the
+When a plan is in scope and the user has approved the design, write `system.md` describing the
 approved system in full: structures, relationships, contracts, transformations, data flows,
 UI journeys where relevant, limits, and the failure behavior the user actually agreed to.
 
@@ -151,7 +144,7 @@ then repeat the affected design review and planning checks.
 ## Step 5: implement
 
 When implementation is requested, follow [implementation-order.md](implementation-order.md)
-and build the whole reviewed checklist from the database outward. Verify each affected layer
+and build the reviewed checklist in dependency order. Verify each affected layer
 before proceeding to its consumers. Track completion in `plan.md` with evidence for each stage.
 For live data, keep additive rollout, after-live migration, and destructive cleanup separately
 tracked; execute each only when its prerequisites and authorization hold. Keep the code aligned
@@ -167,7 +160,7 @@ a different system or invent a fallback.
 Investigate the resulting code and build `implemented/` from what it actually does.
 Do not produce the final map merely by relabeling the proposal or ticking the checklist.
 
-Render the actual system in quzzar-flow and compare it with the approved proposal,
+Render the actual system map and compare it with the approved proposal,
 full specification, raw requirements, and every checklist item. Run the two independent
 checks below against the resulting code and diagram.
 

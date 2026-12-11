@@ -1,13 +1,14 @@
 # Component library design and consolidation
 
-The workflow is the same whether the project has a library or not. Existing libraries supply
-real reference images, tokens, APIs, and reuse opportunities. They do not eliminate three
-visual options, full state coverage, or faithful implementation review. Do not fork an existing
-system silently. Keep changes scoped to the approved work and check affected existing consumers.
+Use existing components, tokens, and captures as evidence of the visual language. Preserve
+settled choices. Keep the concept and detail reviews focused on open decisions and verify
+affected consumers. Avoid silently forking an existing system.
 
 ## Model components by anatomy and behavior
 
-Start from the reviewer inventory across the entire approved image set. Use families such as
+Use the reviewer's inventory for the approved scope. For incremental builds, extend the
+same library as each section is approved. Leave deferred components until their behavior
+and appearance are known. Use families such as
 buttons, icon buttons, links, inputs, selectors, menus, tabs, dialogs, and feedback only where
 they are needed. Separate shared primitives from screen-level arrangements. Do not create a
 universal component with arbitrary style escape hatches, nor an exhaustive kit nobody uses.
@@ -52,9 +53,7 @@ and proposed sets: which variants merge, which tokens normalize, which APIs simp
 which screens change. Preserve behavior and accessibility. Demonstrate the candidate through
 both its gallery and every affected screen, not a written promise.
 
-The final review includes the reference-faithful gallery and consolidated gallery. Approval
-can accept individual changes or keep the faithful version. If nothing worthwhile changes
-appearance, report that outcome and show the unchanged candidate rather than manufacture a
-visible difference. Do not merge speculative variants or remove an approved distinction just
-to reduce component count. After the user's decision, retain one maintained production library
-and remove rejected preview implementations; historical images remain evidence.
+For visible changes, show both the faithful and proposed galleries. The user can accept
+individual changes or keep the faithful version. If no visible change is proposed, skip the
+duplicate candidate and gallery. Preserve approved distinctions. After the user's decision,
+retain one production library, remove rejected preview code, and keep the review evidence.

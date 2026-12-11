@@ -1,74 +1,58 @@
-# SKILL.md template
+# Writing a Quzzar skill
 
-Copy this into `skills/<your-skill-name>/SKILL.md`. Kept in `docs/` on purpose, because the
-`skills` CLI only discovers directories that contain a `SKILL.md`, so a template living
-here never shows up as an installable skill. That's also why this file is
-`skill-template.md` rather than `SKILL-template.md`: close enough to the discovered name is
-not worth the risk, and `kebab-case.md` is the convention for a `docs/` topic anyway.
-
-After adding a skill, add its path to the `skills` array in
-[`.claude-plugin/plugin.json`](../.claude-plugin/plugin.json). That file is only read by
-the Claude Code plugin installer, and it does **not** auto-discover.
-
----
+Create `skills/<name>/SKILL.md`. Keep the entry point short enough to use on every
+matching task. Put conditional procedures, examples, or tool choices in the same skill's
+`references/` directory. Link them where the decision arises. Omit unused sections.
 
 ```markdown
 ---
 name: your-skill-name
-description: One sentence on what this does, then the trigger conditions. Use when the user says "X", asks to "Y", or mentions Z.
+description: Describe the capability and when to use it. Name a nearby exclusion if it prevents confusion.
 ---
 
-# your-skill-name
+# Skill title
 
-One or two lines on what this skill is for.
+Identify the outcome, the relevant inputs, and the requested stopping point.
 
-## When to use
+## Requirements
 
-- Concrete trigger.
-- Another concrete trigger.
+Explain what must hold, what failure it prevents, and how to verify it.
 
-Do **not** use for: the nearest thing this is not, so the model doesn't over-trigger.
+## Preferred approach
 
-## Instructions
+Give a useful default, the reason for it, and the conditions that favor another choice.
 
-1. First step.
-2. Second step.
+## Verify
 
-## Rules
-
-- Constraints that hold regardless of the steps above.
+Exercise the important behavior. State what evidence supports completion and what
+remains unverified.
 ```
 
----
+## Discovery
 
-## Frontmatter
+Use a lowercase, hyphenated name matching the folder. Write a concise YAML description
+that distinguishes the task before the body loads. Quote values containing a colon
+followed by a space. For example, `Review hierarchy, readability, and layout when a user
+asks why a dashboard feels crowded. Skip data-fetching changes.`
 
-| Field | Required | Notes |
-| --- | --- | --- |
-| `name` | yes | Lowercase, hyphens only. Must match the directory name. |
-| `description` | yes | The **only** part loaded into context until the skill triggers. |
+Keep shared guidance usable across hosts. Place host-specific metadata in its supported
+location. Use relative links for bundled files. Document genuine dependencies and avoid
+making optional tools prerequisites.
 
-Optional: `metadata.internal: true` hides a skill from discovery unless
-`INSTALL_INTERNAL_SKILLS=1` is set.
+## Decisions
 
-## Writing a description that triggers correctly
+Carry the [workplace](../skills/quzzar-workplace/SKILL.md) distinction between requirements,
+preferences, and judgment into specialist guidance. Keep each decision in one place.
+An example, a tool list, or a fix for one past failure should not silently become a general
+rule. Preserve real project constraints and approval boundaries. Put product-specific
+commands and deployment details in the project.
 
-The `description` is the entire basis for the model deciding whether to load the skill,
-the body is not read until then. So it needs both halves:
+## Release checks
 
-1. **What it does**, so the model knows if it's relevant.
-2. **When to use it**: literal phrases the user is likely to type.
-
-Compare:
-
-- ✗ `description: Helps with pull requests`. Too vague to match against, will misfire.
-- ✓ `description: Draft a pull request description from the actual branch diff. Use when the user asks to "write a PR description", "open a PR", or "describe these changes".`
-
-Naming the negative case (`Do not use for...`) in the body is what stops a skill firing on
-every adjacent request.
-
-## Body
-
-Plain markdown, written as instructions to an agent rather than documentation for a human.
-Imperative, specific, and short. Anything the model already knows is noise. Reference
-extra files relatively (`./reference.md`) and they travel with the skill on install.
+- Match folder names, frontmatter, [catalog](../README.md), and the explicit
+  [plugin skill list](../.claude-plugin/plugin.json). Bump the plugin version for a release.
+- Validate frontmatter and resolve relative links from the files that contain them.
+  Verify bundled resources work from a standalone copy. Exercise changed scripts.
+- Try a realistic matching request, a nearby request that should stay out of scope,
+  and a case where the default would conflict with the project. Check the agent's
+  decisions and evidence. A structurally valid skill can still give poor guidance.
