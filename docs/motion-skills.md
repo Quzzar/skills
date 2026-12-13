@@ -1,7 +1,11 @@
 # Motion skills
 
 The nine skills from [iart-ai/motion-design-skills](https://github.com/iart-ai/motion-design-skills)
-are included in `skills/` and the plugin manifest, at source commit `3c129f769d90a1328c209c386492333c9ac62312`.
+are included in `skills/` and exposed as the optional `quzzar-motion` plugin in
+[`.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json), at source commit
+`3c129f769d90a1328c209c386492333c9ac62312`. They are intentionally excluded from the core
+`quzzar-skills` plugin so coding repositories do not load video-editing skill metadata
+unless opted in.
 Each skill retains iart.ai's MIT license. Upstream instructions and references are preserved.
 Repository-level verification helpers referenced by a skill are copied into that skill's
 `scripts/` directory so a standalone install includes them. Resolve helper paths relative to

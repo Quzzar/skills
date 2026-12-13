@@ -39,8 +39,8 @@ Do not reopen settled decisions or silently expand the task.
 - Use `quzzar-design` for visual direction and critique. For new or redesigned screens,
   components, states, and flows, use `quzzar-ui-ux-design` for section approvals and delivery.
   A critique alone does not authorize a redesign.
-- Use `quzzar-system-design` for architecture design or audits. Before writing, reviewing, or
-  refactoring Rust, read the `rust-skills` index and its relevant rules.
+- Use `quzzar-system-design` for architecture design or audits. Consult `rust-skills` for
+  `unsafe` code, concurrency/performance tuning, or Rust code reviews.
 
 ## Choose tools for the work
 
@@ -89,6 +89,10 @@ and [TypeScript conventions](references/typescript.md) when creating files or mo
 Use the project's checks, including rustfmt and Clippy for Rust. Exercise changed behavior
 and important failure cases. Inspect rendered visual changes and verify each promised
 platform. Report checks and gaps. Measure performance claims.
+
+When a required file, credential, hook, or tool is broken or missing—especially in an
+unattended run—report the harness or environment defect explicitly instead of working around
+it silently.
 
 Look up the project's branch, CI, promotion, and deployment process. A preferred stack or
 a completed build grants no authority to publish, deploy, or change live data.

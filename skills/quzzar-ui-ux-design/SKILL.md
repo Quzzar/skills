@@ -1,113 +1,93 @@
 ---
 name: quzzar-ui-ux-design
-description: Plan, obtain approval for, and deliver new or redesigned screens, components, interaction states, and flows section by section. Use for visual design decisions and walkthroughs. Critique alone, restoring an approved design, and nonvisual changes do not require a new design cycle.
+description: Plan, obtain approval for, and deliver new screens, major redesigns, and multi-state flows section by section. Use for open visual directions and walkthroughs. Skip for critique alone, bug fixes, nonvisual maintenance, or minor components and states within an established design system.
 ---
 
 # Quzzar UI/UX design
 
-Use `quzzar-design` to develop and critique the visual direction. Use `quzzar-frontend`
-and `quzzar-workplace` for implementation. Start from the brief, existing product, real
-content, approved references, and available components. Respect the requested stopping
-point. Design-only work ends at the requested design deliverable.
+Use `quzzar-design` to develop or critique visual direction and `quzzar-frontend` for
+implementation. Start from the brief, existing product, real content, approved references,
+and available components. Respect the requested stopping point: design-only work ends at
+the requested design deliverable.
 
-Work in sections a user recognizes, such as selecting an item, editing it, and reviewing
-changes. A small component can be one section. Keep a short plan of the current decision,
-approved scope, and deferred work. Finish the current section's concept and detail reviews
-before expanding another. Keep settled decisions and unchanged evidence.
+Scale process to scope. New components, interaction states, or refinements inside an
+established design system can skip image mockups and go straight to `quzzar-frontend`
+implementation and rendered verification. Reserve the staged mockup and walkthrough flow
+below for new screens, major redesigns, or genuinely open visual directions.
 
-Use the host's image-generation, browser, question, and independent review capabilities.
-Read [review workspace](references/review-workspace.md) for the presentation and decision
-record, and [reviewer tasks](references/reviewer-tasks.md) for independent checks. If a
-required capability is unavailable, disclose the gap and continue independent work. Keep
-the affected checkpoint pending. Never claim a self-review is independent or treat silence
-as approval.
+Work in user-recognizable sections when a flow has several distinct areas. Keep a short
+record of open decisions, approved scope, and deferred work. Read
+[review workspace](references/review-workspace.md) when organizing a multi-state walkthrough
+and [reviewer tasks](references/reviewer-tasks.md) when running a completion review.
 
 ## 1. Establish the brief
 
 Identify the audience, task, real content, constraints, assets, approved identity, and
 what may change. Inspect the current UI and gallery. Ask about consequential gaps only.
-Choose a representative viewport for the first pass and record its dimensions. Identify
-the other requested targets and any materially different navigation or input needs.
+Choose a representative viewport for the first pass and note other required targets or
+materially different input modes.
 
-## 2. Get the section concept right
+## 2. Align on concept before drawing every state
 
-Show the concept **before** generating all its states. Use real content at a common viewport
-and the host's image-generation tool for new mockups. Choose the comparison that helps the
-user make the open decision.
+Show the concept before generating all its states. Use real content at a common viewport
+and the host's image-generation tool when mockups help the user choose.
 
-- For an open visual direction, default to three distinct compositions. Vary hierarchy,
-  layout, and use of content. Follow a requested count.
-- With an established identity, preserve it. Compare only meaningful unresolved choices,
-  such as inline editing versus a detail panel.
-- For a specified concept, show a targeted revision. If an approved reference already settles
-  the concept, carry it forward and proceed to detail.
+- For an open visual direction, show three distinct compositions varying hierarchy, layout,
+  and use of content (or follow a requested count).
+- With an established identity, preserve it and compare only meaningful unresolved choices
+  (for example, inline editing versus a detail panel).
+- If an approved reference already settles the concept, carry it forward directly to detail.
 
-Inspect the images and explain what each choice tests. Defer the state inventory until
-selection. Present concepts together and wait for the user's decision when the concept
-is open. Revise only the affected concept. Selection authorizes detail work for that
-section. It does not approve controls invented by a mockup.
+Explain what each option tests and wait for the user's decision when the direction is open.
+Concept selection authorizes detail work, not controls invented by an image model.
 
-## 3. Verify the detailed section and obtain approval
+## 3. Cover detailed states and obtain build approval
 
-Have an independent reviewer inventory the selected concept, raw requirements, and section
-boundaries. Resolve open product decisions with the user. Map each control and action to
-its result, including dismissal, external destinations, and agreed failure paths. For a
-nonvisual action, record the actual feedback or handoff without inventing a new screen.
+Before building a new or redesigned section, map each visible control and action to its
+result, including dismissal, empty/loading/error states, and handoffs to other sections.
+Flag unresolved product decisions and image-model inventions instead of guessing.
 
-Generate images for each required visibly distinct state using the approved concept.
-Cover menus, overlays, selection, focus, loading, validation, empty content, and recovery
-where relevant. Reuse evidence for equivalent states. A deferred section needs an explicit
-entry and exit agreement. Mark its unseen destination pending.
+Generate visuals only for genuinely distinct states (skip combinatorial duplicates).
+Verify the set against the brief and action map for missing controls, dead ends, or
+unhandled handoffs. Show the walkthrough and action destinations, and wait for the user's
+approval before implementing. Record the approved scope; a concept pick alone does not
+authorize implementation.
 
-Inspect every image. Have an independent reviewer check each against the action map, then
-inspect the current section as a whole for omitted controls, actions, or states. Fix findings
-and resubmit the revised section until the verifier explicitly clears that revision.
-Return material concept or behavior changes to the user before drawing dependent states.
+For multi-section flows, trace cross-section handoffs and return paths once the sections
+are ready so deferred destinations have clear entry and exit behavior.
 
-Show the complete section walkthrough, components, and action destinations. Wait for the
-user's approval of that detail before implementing it or advancing to the next section.
-Record the exact revision and scope. A concept choice alone cannot authorize implementation.
+## 4. Implement and verify the approved scope
 
-## 4. Check the connected journey
+When implementation is requested, build only the approved scope. Follow
+[component libraries](references/component-libraries.md) and
+[asset production](references/asset-production.md). Reuse or extend shared primitives,
+update the component gallery for changed shared controls, wire the agreed actions, and
+compose the approved screens.
 
-When the agreed sections are ready, repeat independent coverage review across the entire
-current flow. Trace each handoff and return path, including deferred destinations. Resolve
-gaps and recheck changed paths and the integrated package. Obtain approval for any new
-or changed decisions. Preserve unchanged section approvals. Keep the complete walkthrough
-available. A section verdict alone cannot establish whole-flow coverage.
+Verify the finished implementation against the approved references and acceptance criteria:
+- Capture live renders at the same viewport and representative content, plus narrow/mobile
+  and key intermediate widths.
+- Exercise real pointer and keyboard interactions, focus return, loading, empty, and error
+  states—static screenshots do not prove interactive behavior.
+- Judge usability separately from visual fidelity. If faithfully matching a reference
+  creates a usability defect, demonstrate it and ask before changing the approved look.
+- Fix defects you observe and re-capture affected views.
 
-## 5. Implement and verify the approved scope
+For large multi-screen flows or high-stakes visual work, consider delegating a single
+completion-time fidelity and usability check to a fresh-context reviewer using
+[reviewer tasks](references/reviewer-tasks.md). Do not spin up intermediate reviewers at
+every design step, and never claim self-review is an independent review.
 
-When implementation is requested, an approved detailed section with settled handoffs can
-be built incrementally. Leave unapproved sections pending. Have a separate reviewer inventory
-components and assets across the approved images. Follow [component libraries](references/component-libraries.md)
-and [asset production](references/asset-production.md). Reuse or extend the shared library,
-build the required gallery states, and compose the approved screens. Wire the agreed actions.
+## 5. Consolidate cleanly
 
-For each view, give an independent reviewer the approved reference and a current render at
-the same viewport and content. Compare the whole screen and relevant regions. Exercise real
-interactions. Evaluate usability separately from fidelity. Resolve defects and repeat with
-fresh captures. If faithfully matching the reference creates a problem, demonstrate it and
-obtain approval for a visible change. Disclose remaining differences.
+Consolidate exact-output duplicate logic and styles routinely. If a proposed cleanup would
+visibly change approved appearance, show a focused before/after render of the affected
+controls or screens and explain the maintenance benefit before applying it. Apply only
+changes the user accepts and reverify affected states.
 
-## 6. Review consolidation
+## 6. Cover all requested targets
 
-Consolidate identical behavior and output routinely. Have a fresh reviewer look for useful
-simplifications across the verified implementation. If none changes appearance, report that
-and keep one implementation.
-
-For visible changes, render an isolated candidate. Show the approved reference, faithful
-render, candidate render, and both component galleries. Explain the maintenance benefit and
-affected screens. Apply only changes the user accepts. Reverify behavior and appearance,
-remove rejected temporary code, and retain the comparison evidence.
-
-## 7. Cover all requested targets
-
-Carry the approved identity and decisions to each target. Inspect responsive adaptations at
-the actual sizes and around layout changes. Reopen concept and detail review for new layouts,
-interaction patterns, or materially different journeys. Preserve settled decisions instead
-of generating fresh alternatives solely because the viewport changed.
-
-Keep one review workspace and shared implementation where possible. Verify previously
-approved targets after shared changes. Report which sections, handoffs, states, and targets
-are verified, which approvals are pending, and any testing limits.
+Carry settled decisions across requested viewports and platforms instead of regenerating
+alternatives solely because the screen size changed. Reopen design review only for
+materially different layouts or navigation patterns. Report which sections, states, and
+targets were verified, any pending approvals, and any testing limits.

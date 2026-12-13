@@ -4,16 +4,41 @@
     "name": "Quzzar",
     "url": "https://github.com/Quzzar"
   },
-  "description": "Quzzar's skills, as an installable Claude Code plugin.",
+  "description": "Quzzar's skills, as installable Claude Code plugins.",
   "plugins": [
     {
       "name": "quzzar-skills",
       "source": "./",
-      "description": "Quzzar's agent skills.",
+      "description": "Quzzar's core engineering, design, and illustration skills.",
       "category": "engineering",
       "keywords": [
         "skills",
-        "engineering"
+        "engineering",
+        "design"
+      ]
+    },
+    {
+      "name": "quzzar-motion",
+      "source": "./",
+      "strict": false,
+      "description": "Optional motion-design and video-production skills (After Effects, Remotion, editing, animation).",
+      "category": "motion",
+      "keywords": [
+        "skills",
+        "motion",
+        "video",
+        "animation"
+      ],
+      "skills": [
+        "./skills/after-effects",
+        "./skills/animation-principles",
+        "./skills/beat-sync-editing",
+        "./skills/color-motion",
+        "./skills/logo-animation",
+        "./skills/motion-art-direction",
+        "./skills/motion-background",
+        "./skills/remotion-video",
+        "./skills/shot-composition"
       ]
     }
   ]

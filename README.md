@@ -30,10 +30,10 @@ loads in a fresh session. See [UI workflow and upgrades](docs/ui-ux-design.md).
 | [`quzzar-workplace`](skills/quzzar-workplace/SKILL.md) | Engineering requirements, preferences, tradeoffs, and guidance on when to ask. Start here. |
 | [`quzzar-frontend`](skills/quzzar-frontend/SKILL.md) | Client architecture, interaction, accessible feedback, styling, state, and rendered verification. |
 | [`quzzar-design`](skills/quzzar-design/SKILL.md) | Art direction and visual critique for websites, working applications, components, and immersive interfaces. |
-| [`quzzar-ui-ux-design`](skills/quzzar-ui-ux-design/SKILL.md) | Section concepts, detailed walkthroughs, independent coverage checks, faithful implementation, and visible consolidation decisions. |
+| [`quzzar-ui-ux-design`](skills/quzzar-ui-ux-design/SKILL.md) | Section concepts, walkthroughs, faithful implementation, and visible consolidation decisions for new screens or major redesigns. |
 | [`quzzar-backend`](skills/quzzar-backend/SKILL.md) | Contracts, permissions, storage invariants, migrations, workers, secrets, and model observability. |
-| [`quzzar-system-design`](skills/quzzar-system-design/SKILL.md) | Architecture advice, data-flow diagrams, honest audits, design iteration, planning, and independent verification. |
-| [`rust-skills`](skills/rust-skills/SKILL.md) | Bundled Rust rule collection used in Spellwake, with task-specific guidance and a portable compiler/check workflow. |
+| [`quzzar-system-design`](skills/quzzar-system-design/SKILL.md) | Architecture advice, inspectable data-flow maps, honest audits, design iteration, and completion verification. |
+| [`rust-skills`](skills/rust-skills/SKILL.md) | Compact Rust workflow plus an on-demand 265-rule reference library for unsafe, async, performance, and reviews. |
 | [`illustrated-svg`](skills/illustrated-svg/SKILL.md) | Cohesive generated illustration sets, transparent asset extraction, vector reconstruction, and source/render verification. Includes a tracing helper and distinguishes editable vectors from articulated animation rigs. |
 | [`animation-principles`](skills/animation-principles/SKILL.md) | Timing, easing, weight, anticipation, follow-through, and natural movement across tools. |
 | [`color-motion`](skills/color-motion/SKILL.md) | Palettes, perceptual color interpolation, grading, and render color management. |
@@ -56,17 +56,19 @@ task warrants it. Explain consequential departures. The repository owns its tool
 release process, and approval boundaries.
 
 - **Engineering.** Use `quzzar-frontend` or `quzzar-backend` for the layer being changed.
-  Use both for cross-layer work. For Rust work, read `rust-skills` and the relevant rules.
+  Use both for cross-layer work. Consult `rust-skills` for `unsafe` code, concurrency or
+  performance tuning, and Rust code reviews.
   [Stack preferences](skills/quzzar-workplace/references/stack.md) cover Rust, React,
   Tauri, Bun, uv, Supabase, Langfuse, and alternatives.
 - **Visual critique.** Use `quzzar-design` to evaluate the surface or develop an art
   direction. Feedback alone does not start a build.
-- **New or redesigned UI.** Add `quzzar-ui-ux-design`. Approve the concept and detailed
-  walkthrough for each section, then verify the connected journey. Build only approved
-  scope when requested. Show rendered tradeoffs before visible consolidation. The full
-  workflow uses image generation, browser inspection, and independent reviewers.
+- **New screens or major redesigns.** Add `quzzar-ui-ux-design`. Align on concept before
+  drawing detailed states, build only approved scope when requested, and show rendered
+  tradeoffs before visible consolidation. New components or states inside an established
+  design system can go directly to `quzzar-frontend`.
 - **Architecture.** Use `quzzar-system-design` for focused recommendations or a full
-  design or audit. Prefer quzzar-flow for inspectable contracts and diagrams.
+  design or audit. Use the simplest inspectable format (Mermaid, typed contracts, or
+  `quzzar-flow` when interactive field-binding inspection helps).
 
 Each skill carries its own references. Install the related skills you need together.
 The collection works without a bootstrap skill, design plugin, or third-party launcher.
@@ -86,19 +88,25 @@ When adding or removing a skill, update this catalog and the explicit `skills` l
 [the compatibility plugin manifest](.claude-plugin/plugin.json). Verify relative references
 and any changed scripts, then exercise the skill in the target agent before release.
 
-## Optional Claude Code plugin
+## Optional Claude Code plugins
 
 Claude Code remains a supported installation target. Its compatibility packaging lives in
-`.claude-plugin/`; it does not dictate the shared skill instructions. All seventeen skills
-can be installed together:
+`.claude-plugin/`; it does not dictate the shared skill instructions. Engineering and
+design skills are separated from optional video/motion skills so coding repos do not load
+video-production skill frontmatter unnecessarily:
 
 ```bash
 claude plugin marketplace add Quzzar/skills
+# Core engineering, design, illustration, and Rust skills (8 skills)
 claude plugin install quzzar-skills@quzzar
+# Optional video and motion-design pack (9 skills)
+claude plugin install quzzar-motion@quzzar
 ```
 
 Plugin skills are namespaced, such as `quzzar-skills:quzzar-frontend`. Bump `version` in
-[the plugin manifest](.claude-plugin/plugin.json) when releasing plugin changes.
+[the plugin manifest](.claude-plugin/plugin.json) when releasing plugin changes, and keep
+[the marketplace manifest](.claude-plugin/marketplace.json) aligned when adding or removing
+motion skills.
 
 ## License
 

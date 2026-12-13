@@ -5,16 +5,17 @@ description: Build and verify services, APIs, database access, migrations, worke
 
 # Quzzar backend
 
-Read `quzzar-workplace`, the relevant project instructions, and the actual runtime,
-deployment, and data contracts. Identify the consumers and trust boundaries before changing
-a service. Preserve the project's security and operational requirements.
+Check the project's actual runtime, deployment, and data contracts. Identify consumers
+and trust boundaries before changing a service. Preserve the project's security and
+operational requirements.
 
 ## Select the implementation
 
-Prefer Rust and Cargo for new services and reusable domain logic. Read `rust-skills` before
-Rust work. Keep host bindings thin when consumers share logic. Use TypeScript with Bun or
-Python with uv when their runtime or ecosystem fits. Follow the deployed host and existing
-toolchain. A change to a Deno edge function can stay in Deno.
+Prefer Rust and Cargo for new services and reusable domain logic. Consult `rust-skills`
+for `unsafe` code, concurrency/performance tuning, or Rust code reviews. Keep host bindings
+thin when consumers share logic. Use TypeScript with Bun or Python with uv when their
+runtime or ecosystem fits. Follow the deployed host and existing toolchain. A change to a
+Deno edge function can stay in Deno.
 
 Prefer Supabase for managed Postgres, Auth, and Storage when appropriate. Introduce durable
 orchestration such as Temporal only for workflows that need it. Isolate independently

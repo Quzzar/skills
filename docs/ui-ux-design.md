@@ -15,16 +15,17 @@ appearance.
 
 ## Approval scope
 
-Develop one user-recognizable section at a time. For an open visual direction, three
-comparably framed compositions are the default. Reuse approved concepts. Get feedback
-before producing a section's detailed states. Approval of those details permits that
-scope to be implemented when requested. Keep cross-section destinations explicit until
-the integrated walkthrough establishes coverage.
+Scale process to scope: new components or states within an established design system can go
+directly to `quzzar-frontend` implementation and rendered verification. For new screens,
+major redesigns, or open visual directions, develop one user-recognizable section at a time,
+get concept alignment before drawing detailed states, and obtain build approval on the
+detailed walkthrough before implementing.
 
-Independent reviewers check actual images and renders. A verdict belongs to a specific
-revision and scope. It cannot substitute for user approval. Shared decisions carry across
-devices. Reopen material layout or interaction changes and verify all promised targets.
-Show a separate rendered comparison when consolidation would change appearance.
+Verify finished renders and live interactions against the approved scope. Reserve
+fresh-context independent reviewers for completion-time checks on large multi-screen flows
+or high-stakes visual work rather than every intermediate stage, and never present
+self-review as independent review. Show a before/after rendered comparison before applying
+consolidations that visibly change approved appearance.
 
 ## Source research
 

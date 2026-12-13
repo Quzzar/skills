@@ -9,10 +9,13 @@ repository administration files and the upstream rule-example check harness; no 
 content or referenced rule file was omitted.
 
 Local adaptations: the entry point uses host-neutral invocation, defers Rust edition and
-toolchain selection to each project, and adds the portable compiler workflow used in
-Spellwake. Project invariants, typed errors, safe-code policy, lockfiles, and behavioral
-tests take precedence over generic optimization or dependency recommendations. No
-Spellwake domain data, internal docs, application code, or Claude hook was copied.
+toolchain selection to each project, moves the 265-rule quick-reference list to
+`references/index.md` so `SKILL.md` stays compact, scopes triggers to non-trivial Rust
+work (`unsafe`, concurrency/async, performance, API design, code reviews), and adds the
+portable compiler workflow used in Spellwake. Project invariants, typed errors, safe-code
+policy, lockfiles, and behavioral tests take precedence over generic optimization or
+dependency recommendations. No Spellwake domain data, internal docs, application code, or
+Claude hook was copied.
 
 For an update, review an explicit upstream revision. Compare rules and their index, retain
 the license, reapply the local entry-point adaptations, and update this provenance record.

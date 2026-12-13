@@ -1,7 +1,7 @@
 {
   "name": "quzzar-skills",
-  "version": "0.9.0",
-  "description": "Quzzar's agent skills.",
+  "version": "0.10.0",
+  "description": "Quzzar's core engineering, design, and illustration agent skills.",
   "author": {
     "name": "Quzzar",
     "url": "https://github.com/Quzzar"
@@ -10,7 +10,8 @@
   "license": "MIT",
   "keywords": [
     "skills",
-    "engineering"
+    "engineering",
+    "design"
   ],
   "skills": [
     "./skills/quzzar-workplace",
@@ -20,15 +21,6 @@
     "./skills/quzzar-backend",
     "./skills/quzzar-system-design",
     "./skills/illustrated-svg",
-    "./skills/after-effects",
-    "./skills/animation-principles",
-    "./skills/beat-sync-editing",
-    "./skills/color-motion",
-    "./skills/logo-animation",
-    "./skills/motion-art-direction",
-    "./skills/motion-background",
-    "./skills/remotion-video",
-    "./skills/shot-composition",
     "./skills/rust-skills"
   ]
 }

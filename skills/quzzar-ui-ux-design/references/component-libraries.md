@@ -6,7 +6,7 @@ affected consumers. Avoid silently forking an existing system.
 
 ## Model components by anatomy and behavior
 
-Use the reviewer's inventory for the approved scope. For incremental builds, extend the
+Inventory the components and assets needed for the approved scope. For incremental builds, extend the
 same library as each section is approved. Leave deferred components until their behavior
 and appearance are known. Use families such as
 buttons, icon buttons, links, inputs, selectors, menus, tabs, dialogs, and feedback only where
@@ -48,12 +48,8 @@ unrelated one-off layout details into a global design-system API.
 
 ## Consolidate after faithful verification
 
-Share exact-output logic/styles routinely. For visual standardization, compare the faithful
-and proposed sets: which variants merge, which tokens normalize, which APIs simplify, and
-which screens change. Preserve behavior and accessibility. Demonstrate the candidate through
-both its gallery and every affected screen, not a written promise.
-
-For visible changes, show both the faithful and proposed galleries. The user can accept
-individual changes or keep the faithful version. If no visible change is proposed, skip the
-duplicate candidate and gallery. Preserve approved distinctions. After the user's decision,
-retain one production library, remove rejected preview code, and keep the review evidence.
+Share exact-output logic and styles routinely. For proposals that visibly change approved
+appearance, show a focused before/after render of the affected controls and screens (plus
+updated gallery entries where helpful) alongside the maintenance benefit and regression
+checks. Apply only changes the user accepts, preserve approved distinctions, and clean up
+any temporary candidate code afterward.

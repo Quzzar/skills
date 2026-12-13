@@ -5,15 +5,16 @@ description: Implement and verify Quzzar frontend changes. Use for components, s
 
 # Quzzar frontend
 
-Read `quzzar-workplace` and the project's own instructions. Check the actual framework,
-styling, design tokens, component library, routes, and test commands. Keep approved product
-behavior and appearance intact.
+Check the project's actual framework, styling, design tokens, component library, routes,
+and test commands. Keep approved product behavior and appearance intact.
 
 - For visual exploration or critique, use `quzzar-design`.
-- For new or redesigned UI, including a new component or interaction state, follow
-  `quzzar-ui-ux-design`. Build only the approved scope. A bug fix restoring an existing
-  design, a behavior-preserving refactor, or nonvisual maintenance can proceed directly
-  to implementation and verification.
+- For new screens, major redesigns, or open visual directions, use `quzzar-ui-ux-design`
+  and build only the approved scope.
+- For bug fixes, behavior-preserving refactors, nonvisual maintenance, or new components
+  and interaction states within an established design system, proceed directly to
+  implementation and rendered verification. Ask only about unresolved product or visual
+  tradeoffs.
 
 ## Respect the product boundary
 

@@ -1,17 +1,16 @@
 # Build from the database outward
 
-Apply this order to new systems and changes to existing systems after the design and plan
-have been reviewed. It orders implementation, not discovery: map the whole agreed system
-and its contracts before building. Skip layers the change does not touch. Do not invent
-tables, endpoints, edge functions, microservices, or wrapper frameworks to fill the sequence.
+Use this dependency order as a guideline when implementing new systems or multi-layer
+changes. Map the agreed system and contracts before building, skip layers the change does
+not touch, and combine stages cleanly when a small change can be built and verified as one
+coherent unit. Do not invent tables, endpoints, edge functions, microservices, or wrapper
+frameworks to fill the sequence.
 
-## Plan concrete stages
+## Order by real dependencies
 
-Organize `plan.md` in the order below. Give each stage its actual changes, dependencies,
-checks, and observable exit condition. Mark a stage complete only with supporting evidence.
-Finish and verify the affected foundation before building its consumers. If a check fails,
-fix that stage instead of building more layers over it. Keep design questions separate from
-implementation tasks; return to the user only for decisions that change the approved design.
+Finish and verify each affected foundation before building its consumers so failures surface
+early. Keep design questions separate from implementation tasks; return to the user only for
+decisions that change the approved design.
 
 1. **Database structures.** Create the required tables and columns first, along with keys,
    constraints, indexes, and required reference records. Implement the row shapes already
